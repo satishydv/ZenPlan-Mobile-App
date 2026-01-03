@@ -109,8 +109,8 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(255,255,255,0.7)',
     },
     navInnerDark: {
-        backgroundColor: 'rgba(26,26,26,0.85)',
-        borderColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: 'rgba(26,26,26,0.9)',
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     tabButton: {
         height: 52,

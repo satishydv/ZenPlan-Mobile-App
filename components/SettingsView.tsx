@@ -303,8 +303,8 @@ const styles = StyleSheet.create({
         borderColor: '#F9FAFB',
     },
     profileCardDark: {
-        backgroundColor: 'rgba(255,255,255,0.03)',
-        borderColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: 'rgba(255,255,255,0.04)',
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     profileInfo: {
         flexDirection: 'row',
@@ -415,8 +415,8 @@ const styles = StyleSheet.create({
         borderColor: '#F9FAFB',
     },
     settingsGroupDark: {
-        backgroundColor: 'rgba(255,255,255,0.03)',
-        borderColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: 'rgba(255,255,255,0.04)',
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     settingItem: {
         flexDirection: 'row',

@@ -69,7 +69,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 style={styles.modalOverlay}
             >
                 <View style={[styles.modalContent, isDarkMode && styles.modalContentDark]}>
-                    <View style={styles.glow} />
+
 
                     <View style={styles.header}>
                         <Text style={styles.title}>New Task</Text>
@@ -188,15 +188,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.05)',
     },
-    glow: {
-        position: 'absolute',
-        top: -50,
-        right: -50,
-        width: 200,
-        height: 200,
-        backgroundColor: 'rgba(255,255,255,0.3)',
-        borderRadius: 100,
-    },
+
     header: {
         flexDirection: 'row',
         justifyContent: 'space-between',

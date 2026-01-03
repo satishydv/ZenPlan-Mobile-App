@@ -69,7 +69,7 @@ const TaskDetailsModal: React.FC<TaskDetailsModalProps> = ({
             <View style={styles.modalOverlay}>
                 <View style={[styles.modalContent, isDarkMode && styles.modalContentDark]}>
                     <View style={[styles.modalHeader, isDarkMode && styles.modalHeaderDark]}>
-                        <View style={styles.glow} />
+
                         <View style={styles.headerRow}>
                             <Text style={[styles.headerTitle, isDarkMode && styles.headerTitleDark]}>Task Insight</Text>
                             <TouchableOpacity onPress={onClose} style={[styles.closeBtn, isDarkMode && styles.closeBtnDark]}>
@@ -242,15 +242,7 @@ const styles = StyleSheet.create({
     modalHeaderDark: {
         backgroundColor: '#1A1A1A',
     },
-    glow: {
-        position: 'absolute',
-        top: -40,
-        right: -40,
-        width: 120,
-        height: 120,
-        backgroundColor: 'rgba(255,255,255,0.4)',
-        borderRadius: 60,
-    },
+
     headerRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',

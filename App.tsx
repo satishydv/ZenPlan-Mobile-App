@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import {
     Dimensions,
@@ -127,50 +126,46 @@ const App: React.FC = () => {
 
     return (
         <SafeAreaProvider>
-            <SafeAreaView
-                style={styles.container}
-                edges={['top', 'left', 'right']}
-            >
-                <StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
+            <View style={[styles.root, isDarkMode && styles.rootDark]}>
+                <SafeAreaView
+                    style={styles.container}
+                    edges={['left', 'right']}
+                >
+                    <StatusBar
+                        barStyle={isDarkMode ? "light-content" : "dark-content"}
+                        translucent
+                        backgroundColor="transparent"
+                    />
 
-                {/* Background Glows (Aurora Effect) */}
-                <LinearGradient
-                    colors={isDarkMode ? ['rgba(59, 130, 246, 0.06)', 'rgba(59, 130, 246, 0)'] : ['rgba(59, 130, 246, 0.04)', 'rgba(59, 130, 246, 0)']}
-                    style={styles.glow1}
-                />
-                <LinearGradient
-                    colors={isDarkMode ? ['rgba(139, 92, 246, 0.06)', 'rgba(139, 92, 246, 0)'] : ['rgba(139, 92, 246, 0.04)', 'rgba(139, 92, 246, 0)']}
-                    style={styles.glow2}
-                />
+                    <View style={styles.mainContent}>
+                        {renderView()}
+                    </View>
 
-                <View style={styles.mainContent}>
-                    {renderView()}
-                </View>
+                    <Navigation
+                        currentView={currentView}
+                        setView={setCurrentView}
+                        isDarkMode={isDarkMode}
+                    />
 
-                <Navigation
-                    currentView={currentView}
-                    setView={setCurrentView}
-                    isDarkMode={isDarkMode}
-                />
+                    <CreateTaskModal
+                        isOpen={isModalOpen}
+                        onClose={() => setIsModalOpen(false)}
+                        onAdd={handleAddTask}
+                        initialDate={preselectedDate}
+                        isDarkMode={isDarkMode}
+                    />
 
-                <CreateTaskModal
-                    isOpen={isModalOpen}
-                    onClose={() => setIsModalOpen(false)}
-                    onAdd={handleAddTask}
-                    initialDate={preselectedDate}
-                    isDarkMode={isDarkMode}
-                />
-
-                <TaskDetailsModal
-                    task={selectedTask}
-                    isOpen={selectedTask !== null}
-                    onClose={() => setSelectedTask(null)}
-                    onUpdate={handleUpdateTask}
-                    onDelete={handleDeleteTask}
-                    onToggleComplete={toggleTaskCompletion}
-                    isDarkMode={isDarkMode}
-                />
-            </SafeAreaView>
+                    <TaskDetailsModal
+                        task={selectedTask}
+                        isOpen={selectedTask !== null}
+                        onClose={() => setSelectedTask(null)}
+                        onUpdate={handleUpdateTask}
+                        onDelete={handleDeleteTask}
+                        onToggleComplete={toggleTaskCompletion}
+                        isDarkMode={isDarkMode}
+                    />
+                </SafeAreaView>
+            </View>
         </SafeAreaProvider>
     );
 };
@@ -181,7 +176,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFFF',
     },
     rootDark: {
-        backgroundColor: '#050505',
+        backgroundColor: '#0a0a0a',
     },
     container: {
         flex: 1,

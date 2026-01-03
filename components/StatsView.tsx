@@ -9,7 +9,7 @@ import {
     TouchableOpacity,
     View
 } from 'react-native';
-import Svg, { Circle, Defs, Path, Polyline, Stop, LinearGradient as SvgLinearGradient } from 'react-native-svg';
+import Svg, { Circle, Defs, Path, Polyline, Stop, LinearGradient as SvgLinearGradient, Text as SvgText } from 'react-native-svg';
 import { CATEGORIES } from '../constants';
 import { Task } from '../types';
 
@@ -156,7 +156,25 @@ const StatsView: React.FC<StatsViewProps> = ({ tasks, userAvatar, isDarkMode }) 
         >
             <View style={styles.header}>
                 <View>
-                    <Text style={styles.titleText}>Insights</Text>
+                    <Svg height="55" width={width - 120}>
+                        <Defs>
+                            <SvgLinearGradient id="insightsTitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <Stop offset="0%" stopColor="#7C3AED" />
+                                <Stop offset="50%" stopColor="#3B82F6" />
+                                <Stop offset="100%" stopColor="#10B981" />
+                            </SvgLinearGradient>
+                        </Defs>
+                        <SvgText
+                            fill="url(#insightsTitleGradient)"
+                            fontSize="38"
+                            fontWeight="900"
+                            x="0"
+                            y="40"
+                            letterSpacing="-1.5"
+                        >
+                            Insights
+                        </SvgText>
+                    </Svg>
                     <Text style={styles.subtitleText}>Analytics Dashboard</Text>
                 </View>
                 <TouchableOpacity style={[styles.avatarContainer, isDarkMode && styles.avatarContainerDark]}>
@@ -167,11 +185,10 @@ const StatsView: React.FC<StatsViewProps> = ({ tasks, userAvatar, isDarkMode }) 
             {/* Completion Hero */}
             <View style={[styles.heroCard, isDarkMode && styles.heroCardDark]}>
                 <LinearGradient
-                    colors={['#1F2937', '#111827']}
+                    colors={isDarkMode ? ['#111827', '#0a0a0a'] : ['#1F2937', '#111827']}
                     style={StyleSheet.absoluteFill}
                 />
-                <View style={styles.heroGlow1} />
-                <View style={[styles.heroGlow2, { bottom: -100, left: -60 }]} />
+
 
                 <View style={styles.heroContent}>
                     <View style={styles.heroHeader}>
@@ -255,7 +272,7 @@ const StatsView: React.FC<StatsViewProps> = ({ tasks, userAvatar, isDarkMode }) 
                         <Text style={styles.motivationTitle}>AI Insight</Text>
                     </View>
                     <Text style={styles.motivationText}>
-                        "Your productivity peaks in the {Object.entries(stats.timeBlocks).sort((a, b) => b[1] - a[1])[0][0]}. Consider scheduling your High Priority tasks during this window for maximum efficiency."
+                        Your productivity peaks in the {Object.entries(stats.timeBlocks).sort((a, b) => b[1] - a[1])[0][0]}. Consider scheduling your High Priority tasks during this window for maximum efficiency.
                     </Text>
                 </LinearGradient>
             </TouchableOpacity>
@@ -331,24 +348,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.05)',
     },
-    heroGlow1: {
-        position: 'absolute',
-        top: -60,
-        right: -60,
-        width: 220,
-        height: 220,
-        backgroundColor: 'rgba(59, 130, 246, 0.12)',
-        borderRadius: 110,
-    },
-    heroGlow2: {
-        position: 'absolute',
-        bottom: -50,
-        left: -50,
-        width: 200,
-        height: 200,
-        backgroundColor: 'rgba(139, 92, 246, 0.12)',
-        borderRadius: 100,
-    },
+
     heroContent: {
         padding: 32,
         zIndex: 10,
@@ -434,8 +434,8 @@ const styles = StyleSheet.create({
         shadowRadius: 15,
     },
     chartCardDark: {
-        backgroundColor: 'rgba(255,255,255,0.03)',
-        borderColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: 'rgba(255,255,255,0.04)',
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     donutRow: {
         flexDirection: 'row',

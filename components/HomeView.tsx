@@ -10,7 +10,7 @@ import {
     TouchableOpacity,
     View
 } from 'react-native';
-import Svg, { Circle, Line, Path, Polyline } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, Path, Polyline, Stop, LinearGradient as SvgLinearGradient, Text as SvgText } from 'react-native-svg';
 import { Priority, Task } from '../types';
 
 interface HomeViewProps {
@@ -48,10 +48,34 @@ const HomeView: React.FC<HomeViewProps> = ({
         { colors: ['#FFF1F2', '#FFE4E6'], border: '#FDA4AF' },
     ];
 
-    const summaryConfigs: { label: string, value: number, colors: [string, string], textColor: string, darkColors: [string, string], darkText: string }[] = [
-        { label: 'Total', value: summary.total, colors: ['#E0F2FE', '#BAE6FD'], textColor: '#1D4ED8', darkColors: ['rgba(59,130,246,0.1)', 'rgba(59,130,246,0.05)'], darkText: '#93C5FD' },
-        { label: 'Done', value: summary.done, colors: ['#E6FFFA', '#B3FDE4'], textColor: '#047857', darkColors: ['rgba(16,185,129,0.1)', 'rgba(16,185,129,0.05)'], darkText: '#6EE7B7' },
-        { label: 'Pending', value: summary.pending, colors: ['#FFF8D6', '#FDF2B3'], textColor: '#B45309', darkColors: ['rgba(245,158,11,0.1)', 'rgba(245,158,11,0.05)'], darkText: '#FCD34D' }
+    const summaryConfigs: { label: string, value: number, colors: [string, string], textColor: string, darkColors: [string, string], darkText: string, darkBorder: string }[] = [
+        {
+            label: 'Total',
+            value: summary.total,
+            colors: ['#E0F2FE', '#BAE6FD'],
+            textColor: '#1D4ED8',
+            darkColors: ['rgba(59,130,246,0.12)', 'rgba(59,130,246,0.06)'],
+            darkText: '#93C5FD',
+            darkBorder: 'rgba(59,130,246,0.2)'
+        },
+        {
+            label: 'Done',
+            value: summary.done,
+            colors: ['#E6FFFA', '#B3FDE4'],
+            textColor: '#047857',
+            darkColors: ['rgba(16,185,129,0.12)', 'rgba(16,185,129,0.06)'],
+            darkText: '#6EE7B7',
+            darkBorder: 'rgba(16,185,129,0.2)'
+        },
+        {
+            label: 'Pending',
+            value: summary.pending,
+            colors: ['#FFF8D6', '#FDF2B3'],
+            textColor: '#B45309',
+            darkColors: ['rgba(245,158,11,0.12)', 'rgba(245,158,11,0.06)'],
+            darkText: '#FCD34D',
+            darkBorder: 'rgba(245,158,11,0.2)'
+        }
     ];
 
     const getPriorityStyles = (p: Priority) => {
@@ -98,7 +122,25 @@ const HomeView: React.FC<HomeViewProps> = ({
             </View>
 
             <View style={styles.titleContainer}>
-                <Text style={styles.title}>My Tasks</Text>
+                <Svg height="60" width={width - 48}>
+                    <Defs>
+                        <SvgLinearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <Stop offset="0%" stopColor="#7C3AED" />
+                            <Stop offset="50%" stopColor="#3B82F6" />
+                            <Stop offset="100%" stopColor="#10B981" />
+                        </SvgLinearGradient>
+                    </Defs>
+                    <SvgText
+                        fill="url(#titleGradient)"
+                        fontSize="42"
+                        fontWeight="900"
+                        x="0"
+                        y="45"
+                        letterSpacing="-2"
+                    >
+                        My Tasks
+                    </SvgText>
+                </Svg>
             </View>
 
             <View style={styles.summaryGrid}>
@@ -106,7 +148,10 @@ const HomeView: React.FC<HomeViewProps> = ({
                     <LinearGradient
                         key={idx}
                         colors={isDarkMode ? card.darkColors : card.colors}
-                        style={styles.summaryCard}
+                        style={[
+                            styles.summaryCard,
+                            isDarkMode && { borderColor: card.darkBorder }
+                        ]}
                     >
                         <Text style={[styles.summaryLabel, { color: isDarkMode ? card.darkText : card.textColor }]}>{card.label}</Text>
                         <Text style={[styles.summaryValue, { color: isDarkMode ? card.darkText : card.textColor }]}>{card.value}</Text>
@@ -149,14 +194,32 @@ const HomeView: React.FC<HomeViewProps> = ({
                             ]}
                         >
                             <LinearGradient
-                                colors={isDarkMode ? ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.02)'] : [gradient.colors[0], gradient.colors[1]]}
+                                colors={isDarkMode ? [
+                                    gradient.colors[0].replace('#', 'rgba(') === gradient.colors[0] ? 'rgba(255,255,255,0.08)' :
+                                        (idx === 0 ? 'rgba(255,248,214,0.1)' :
+                                            idx === 1 ? 'rgba(245,230,255,0.1)' :
+                                                idx === 2 ? 'rgba(230,255,250,0.1)' :
+                                                    idx === 3 ? 'rgba(224,242,254,0.1)' :
+                                                        'rgba(255,241,242,0.1)'),
+                                    idx === 0 ? 'rgba(253,242,179,0.05)' :
+                                        idx === 1 ? 'rgba(235,221,255,0.05)' :
+                                            idx === 2 ? 'rgba(179,253,228,0.05)' :
+                                                idx === 3 ? 'rgba(186,230,253,0.05)' :
+                                                    'rgba(255,228,230,0.05)'
+                                ] : [gradient.colors[0], gradient.colors[1]]}
                                 style={[
                                     styles.taskCard,
-                                    { borderColor: isDarkMode ? 'rgba(255,255,255,0.1)' : gradient.border }
+                                    {
+                                        borderColor: isDarkMode ?
+                                            (idx === 0 ? 'rgba(251,232,159,0.2)' :
+                                                idx === 1 ? 'rgba(220,199,255,0.2)' :
+                                                    idx === 2 ? 'rgba(142,247,214,0.2)' :
+                                                        idx === 3 ? 'rgba(147,197,253,0.2)' :
+                                                            'rgba(253,164,175,0.2)') : gradient.border
+                                    }
                                 ]}
                             >
-                                {/* Decorative Glow */}
-                                <View style={styles.cardGlow} />
+
 
                                 <View style={styles.taskHeader}>
                                     <TouchableOpacity
@@ -386,16 +449,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         overflow: 'hidden',
     },
-    cardGlow: {
-        position: 'absolute',
-        top: -40,
-        right: -40,
-        width: 150,
-        height: 150,
-        backgroundColor: 'rgba(255,255,255,0.3)',
-        borderRadius: 75,
-        zIndex: 0,
-    },
+
     taskCompleted: {
         opacity: 0.7,
         transform: [{ scale: 0.98 }],

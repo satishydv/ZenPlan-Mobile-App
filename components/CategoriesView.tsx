@@ -8,7 +8,7 @@ import {
     TouchableOpacity,
     View
 } from 'react-native';
-import Svg, { Circle, Line, Path, Polyline, Rect } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, Path, Polyline, Rect, Stop, LinearGradient as SvgLinearGradient, Text as SvgText } from 'react-native-svg';
 import { CATEGORIES } from '../constants';
 import { Task } from '../types';
 
@@ -63,48 +63,48 @@ const CategoryCardStyles: Record<string, {
         flap: ['#BAE6FDCC', '#7DD3FCCC'],
         text: '#0369A1',
         accent: '#3B82F6',
-        darkBg: ['#1e3a8a', '#1e40af'],
-        darkFlap: ['#1e3a8a99', '#1e40af99']
+        darkBg: ['rgba(30,58,138,0.4)', 'rgba(30,64,175,0.4)'],
+        darkFlap: ['rgba(30,64,175,0.6)', 'rgba(30,58,138,0.6)']
     },
     personal: {
         bg: ['#E9D5FF', '#D8B4FE'],
         flap: ['#E9D5FFCC', '#D8B4FECC'],
         text: '#6B21A8',
         accent: '#A855F7',
-        darkBg: ['#4c1d95', '#5b21b6'],
-        darkFlap: ['#4c1d9599', '#5b21b699']
+        darkBg: ['rgba(76,29,149,0.4)', 'rgba(91,33,182,0.4)'],
+        darkFlap: ['rgba(91,33,182,0.6)', 'rgba(76,29,149,0.6)']
     },
     shopping: {
         bg: ['#BBF7D0', '#86EFAC'],
         flap: ['#BBF7D0CC', '#86EFACCC'],
         text: '#166534',
         accent: '#10B981',
-        darkBg: ['#064e3b', '#065f46'],
-        darkFlap: ['#064e3b99', '#065f4699']
+        darkBg: ['rgba(6,78,59,0.4)', 'rgba(6,95,70,0.4)'],
+        darkFlap: ['rgba(6,95,70,0.6)', 'rgba(6,78,59,0.6)']
     },
     health: {
         bg: ['#FECACA', '#FCA5A5'],
         flap: ['#FECACACC', '#FCA5A5CC'],
         text: '#991B1B',
         accent: '#F43F5E',
-        darkBg: ['#881337', '#9f1239'],
-        darkFlap: ['#88133799', '#9f123999']
+        darkBg: ['rgba(136,19,55,0.4)', 'rgba(159,18,57,0.4)'],
+        darkFlap: ['rgba(159,18,57,0.6)', 'rgba(136,19,55,0.6)']
     },
     finance: {
         bg: ['#FDE68A', '#FCD34D'],
         flap: ['#FDE68ACC', '#FCD34DCC'],
         text: '#92400E',
         accent: '#F59E0B',
-        darkBg: ['#78350f', '#92400e'],
-        darkFlap: ['#78350f99', '#92400e99']
+        darkBg: ['rgba(120,53,15,0.4)', 'rgba(146,64,14,0.4)'],
+        darkFlap: ['rgba(146,64,14,0.6)', 'rgba(120,53,15,0.6)']
     },
     learning: {
         bg: ['#FBCFE8', '#F9A8D4'],
         flap: ['#FBCFE8CC', '#F9A8D4CC'],
         text: '#9D174D',
         accent: '#EC4899',
-        darkBg: ['#831843', '#9d174d'],
-        darkFlap: ['#83184399', '#9d174d99']
+        darkBg: ['rgba(131,24,67,0.4)', 'rgba(157,23,77,0.4)'],
+        darkFlap: ['rgba(157,23,77,0.6)', 'rgba(131,24,67,0.6)']
     },
 };
 
@@ -162,7 +162,26 @@ const CategoriesView: React.FC<CategoriesViewProps> = ({
                     </Svg>
                 </TouchableOpacity>
                 <View style={styles.headerTitleContainer}>
-                    <Text style={styles.headerTitle}>VAULT</Text>
+                    <Svg height="45" width={150}>
+                        <Defs>
+                            <SvgLinearGradient id="vaultTitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <Stop offset="0%" stopColor="#7C3AED" />
+                                <Stop offset="50%" stopColor="#3B82F6" />
+                                <Stop offset="100%" stopColor="#10B981" />
+                            </SvgLinearGradient>
+                        </Defs>
+                        <SvgText
+                            fill="url(#vaultTitleGradient)"
+                            fontSize="32"
+                            fontWeight="900"
+                            x="75"
+                            y="25"
+                            textAnchor="middle"
+                            letterSpacing="6"
+                        >
+                            VAULT
+                        </SvgText>
+                    </Svg>
                     <Text style={styles.headerSubtitle}>Organize your flow</Text>
                 </View>
                 <TouchableOpacity
@@ -492,7 +511,10 @@ const styles = StyleSheet.create({
     },
     selectionBorder: {
         position: 'absolute',
-        inset: -6,
+        top: -6,
+        left: -6,
+        right: -6,
+        bottom: -6,
         borderWidth: 2,
         borderRadius: 28,
         opacity: 0.2,

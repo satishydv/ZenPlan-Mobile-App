@@ -9,7 +9,7 @@ import {
     TouchableOpacity,
     View
 } from 'react-native';
-import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, Path, Rect, Stop, LinearGradient as SvgLinearGradient, Text as SvgText } from 'react-native-svg';
 import { Task } from '../types';
 
 const { width } = Dimensions.get('window');
@@ -109,9 +109,25 @@ const ScheduleView: React.FC<ScheduleViewProps> = ({
 
                 <View style={styles.viewToggleContainer}>
                     <View style={styles.titleContainer}>
-                        <Text style={styles.titleText}>
-                            {viewMode === 'timeline' ? "Today's tasks" : "Full View"}
-                        </Text>
+                        <Svg height="60" width={width - 48}>
+                            <Defs>
+                                <SvgLinearGradient id="scheduleTitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <Stop offset="0%" stopColor="#7C3AED" />
+                                    <Stop offset="50%" stopColor="#3B82F6" />
+                                    <Stop offset="100%" stopColor="#10B981" />
+                                </SvgLinearGradient>
+                            </Defs>
+                            <SvgText
+                                fill="url(#scheduleTitleGradient)"
+                                fontSize="42"
+                                fontWeight="900"
+                                x="0"
+                                y="45"
+                                letterSpacing="-2"
+                            >
+                                {viewMode === 'timeline' ? "Today's tasks" : "Full View"}
+                            </SvgText>
+                        </Svg>
                     </View>
 
                     <View style={[styles.toggleBackground, isDarkMode && styles.toggleBackgroundDark]}>
@@ -144,6 +160,9 @@ const ScheduleView: React.FC<ScheduleViewProps> = ({
                                             >
                                                 <Text style={[styles.activeDateText, isDarkMode && styles.activeDateTextDark]}>{d.num}</Text>
                                             </LinearGradient>
+                                            <View style={styles.activeIndicatorContainer}>
+                                                <View style={styles.activeIndicator} />
+                                            </View>
                                         </View>
                                     ) : (
                                         <View style={styles.dateWrapper}>
@@ -205,10 +224,25 @@ const ScheduleView: React.FC<ScheduleViewProps> = ({
                                         </View>
 
                                         <LinearGradient
-                                            colors={colors}
+                                            colors={isDarkMode ? [
+                                                idx === 0 ? 'rgba(15,23,42,0.6)' :
+                                                    idx === 1 ? 'rgba(30,27,75,0.6)' :
+                                                        idx === 2 ? 'rgba(6,78,59,0.6)' :
+                                                            'rgba(76,5,25,0.6)',
+                                                idx === 0 ? 'rgba(30,41,59,0.4)' :
+                                                    idx === 1 ? 'rgba(49,46,129,0.4)' :
+                                                        idx === 2 ? 'rgba(6,95,70,0.4)' :
+                                                            'rgba(131,24,67,0.4)'
+                                            ] : colors}
                                             style={[
                                                 styles.taskCard,
-                                                { borderColor: isDarkMode ? 'rgba(255,255,255,0.05)' : gradient.border }
+                                                {
+                                                    borderColor: isDarkMode ?
+                                                        (idx === 0 ? 'rgba(59,130,246,0.2)' :
+                                                            idx === 1 ? 'rgba(139,92,246,0.2)' :
+                                                                idx === 2 ? 'rgba(20,184,166,0.2)' :
+                                                                    'rgba(244,63,94,0.2)') : gradient.border
+                                                }
                                             ]}
                                         >
                                             <View style={styles.taskCardContent}>
@@ -624,8 +658,20 @@ const styles = StyleSheet.create({
         borderColor: '#CBD5E1',
     },
     timeDotDark: {
-        backgroundColor: '#050505',
+        backgroundColor: '#0a0a0a',
         borderColor: '#334155',
+    },
+    activeIndicatorContainer: {
+        position: 'absolute',
+        bottom: -15,
+        width: '100%',
+        alignItems: 'center',
+    },
+    activeIndicator: {
+        width: 4,
+        height: 4,
+        borderRadius: 2,
+        backgroundColor: '#6366F1',
     },
     taskCard: {
         borderRadius: 36,

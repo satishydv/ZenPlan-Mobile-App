@@ -172,10 +172,13 @@ const ScheduleView: React.FC<ScheduleViewProps> = ({
                                                 activeOpacity={0.7}
                                             >
                                                 <LinearGradient
-                                                    colors={isDarkMode ? ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.03)'] : d.colors}
-                                                    style={styles.dateCircle}
+                                                    colors={isDarkMode ? ['#111111', '#0a0a0a'] : d.colors}
+                                                    style={[
+                                                        styles.dateCircle,
+                                                        isDarkMode && { borderWidth: 1, borderColor: 'rgba(255,255,255,0.05)' }
+                                                    ]}
                                                 >
-                                                    <Text style={[styles.dateText, { color: d.textColor }]}>{d.num}</Text>
+                                                    <Text style={[styles.dateText, { color: isDarkMode ? '#4B5563' : d.textColor }]}>{d.num}</Text>
                                                 </LinearGradient>
                                             </TouchableOpacity>
                                         </View>
@@ -225,23 +228,19 @@ const ScheduleView: React.FC<ScheduleViewProps> = ({
 
                                         <LinearGradient
                                             colors={isDarkMode ? [
-                                                idx === 0 ? 'rgba(15,23,42,0.6)' :
-                                                    idx === 1 ? 'rgba(30,27,75,0.6)' :
-                                                        idx === 2 ? 'rgba(6,78,59,0.6)' :
-                                                            'rgba(76,5,25,0.6)',
-                                                idx === 0 ? 'rgba(30,41,59,0.4)' :
-                                                    idx === 1 ? 'rgba(49,46,129,0.4)' :
-                                                        idx === 2 ? 'rgba(6,95,70,0.4)' :
-                                                            'rgba(131,24,67,0.4)'
+                                                idx === 0 ? 'rgba(59,130,246,0.1)' :
+                                                    idx === 1 ? 'rgba(139,92,246,0.1)' :
+                                                        idx === 2 ? 'rgba(20,184,166,0.1)' :
+                                                            'rgba(244,63,94,0.1)',
+                                                'rgba(255,255,255,0.03)'
                                             ] : colors}
                                             style={[
                                                 styles.taskCard,
-                                                {
-                                                    borderColor: isDarkMode ?
-                                                        (idx === 0 ? 'rgba(59,130,246,0.2)' :
-                                                            idx === 1 ? 'rgba(139,92,246,0.2)' :
-                                                                idx === 2 ? 'rgba(20,184,166,0.2)' :
-                                                                    'rgba(244,63,94,0.2)') : gradient.border
+                                                isDarkMode && {
+                                                    borderColor: idx === 0 ? 'rgba(59,130,246,0.15)' :
+                                                        idx === 1 ? 'rgba(139,92,246,0.15)' :
+                                                            idx === 2 ? 'rgba(20,184,166,0.15)' :
+                                                                'rgba(244,63,94,0.15)'
                                                 }
                                             ]}
                                         >
@@ -755,8 +754,8 @@ const styles = StyleSheet.create({
         shadowRadius: 10,
     },
     calendarCardDark: {
-        backgroundColor: 'rgba(255,255,255,0.03)',
-        borderColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: 'rgba(255,255,255,0.04)',
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     calendarHeader: {
         flexDirection: 'row',

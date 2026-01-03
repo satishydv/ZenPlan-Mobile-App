@@ -184,9 +184,9 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
     },
     modalContentDark: {
-        backgroundColor: '#111111',
+        backgroundColor: 'rgba(10,10,10,0.95)',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.05)',
+        borderColor: 'rgba(255,255,255,0.15)',
     },
 
     header: {
@@ -242,9 +242,11 @@ const styles = StyleSheet.create({
         shadowRadius: 4,
     },
     inputDark: {
-        backgroundColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: 'rgba(255,255,255,0.06)',
         color: '#FFFFFF',
         shadowOpacity: 0,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     textArea: {
         height: 100,

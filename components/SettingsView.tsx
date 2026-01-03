@@ -92,9 +92,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                         </LinearGradient>
                     </TouchableOpacity>
                     <View style={styles.profileText}>
-                        <Text style={[styles.userName, isDarkMode && styles.userNameDark]}>Felix Anderson</Text>
+                        <Text style={[styles.userName, isDarkMode && styles.userNameDark]}>Satish Yadav</Text>
                         <Text style={styles.membershipType}>Premium Member</Text>
-                        <Text style={styles.userEmail}>felix.a@zenplan.com</Text>
+                        <Text style={styles.userEmail}>thesatishydv@gmail.com</Text>
                     </View>
                 </View>
                 <TouchableOpacity

@@ -227,9 +227,9 @@ const styles = StyleSheet.create({
         shadowRadius: 20,
     },
     modalContentDark: {
-        backgroundColor: '#111111',
+        backgroundColor: 'rgba(10,10,10,0.95)',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.05)',
+        borderColor: 'rgba(255,255,255,0.15)',
     },
     modalHeader: {
         height: 120,
@@ -304,8 +304,10 @@ const styles = StyleSheet.create({
         color: '#111827',
     },
     inputDark: {
-        backgroundColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: 'rgba(255,255,255,0.06)',
         color: '#FFFFFF',
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     titleInput: {
         fontSize: 18,

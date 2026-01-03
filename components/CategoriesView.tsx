@@ -63,48 +63,48 @@ const CategoryCardStyles: Record<string, {
         flap: ['#BAE6FDCC', '#7DD3FCCC'],
         text: '#0369A1',
         accent: '#3B82F6',
-        darkBg: ['rgba(30,58,138,0.4)', 'rgba(30,64,175,0.4)'],
-        darkFlap: ['rgba(30,64,175,0.6)', 'rgba(30,58,138,0.6)']
+        darkBg: ['rgba(59,130,246,0.3)', 'rgba(59,130,246,0.2)'],
+        darkFlap: ['rgba(59,130,246,0.5)', 'rgba(59,130,246,0.4)']
     },
     personal: {
         bg: ['#E9D5FF', '#D8B4FE'],
         flap: ['#E9D5FFCC', '#D8B4FECC'],
         text: '#6B21A8',
         accent: '#A855F7',
-        darkBg: ['rgba(76,29,149,0.4)', 'rgba(91,33,182,0.4)'],
-        darkFlap: ['rgba(91,33,182,0.6)', 'rgba(76,29,149,0.6)']
+        darkBg: ['rgba(139,92,246,0.3)', 'rgba(139,92,246,0.2)'],
+        darkFlap: ['rgba(139,92,246,0.5)', 'rgba(139,92,246,0.4)']
     },
     shopping: {
         bg: ['#BBF7D0', '#86EFAC'],
         flap: ['#BBF7D0CC', '#86EFACCC'],
         text: '#166534',
         accent: '#10B981',
-        darkBg: ['rgba(6,78,59,0.4)', 'rgba(6,95,70,0.4)'],
-        darkFlap: ['rgba(6,95,70,0.6)', 'rgba(6,78,59,0.6)']
+        darkBg: ['rgba(16,185,129,0.3)', 'rgba(16,185,129,0.2)'],
+        darkFlap: ['rgba(16,185,129,0.5)', 'rgba(16,185,129,0.4)']
     },
     health: {
         bg: ['#FECACA', '#FCA5A5'],
         flap: ['#FECACACC', '#FCA5A5CC'],
         text: '#991B1B',
         accent: '#F43F5E',
-        darkBg: ['rgba(136,19,55,0.4)', 'rgba(159,18,57,0.4)'],
-        darkFlap: ['rgba(159,18,57,0.6)', 'rgba(136,19,55,0.6)']
+        darkBg: ['rgba(244,63,94,0.3)', 'rgba(244,63,94,0.2)'],
+        darkFlap: ['rgba(244,63,94,0.5)', 'rgba(244,63,94,0.4)']
     },
     finance: {
         bg: ['#FDE68A', '#FCD34D'],
         flap: ['#FDE68ACC', '#FCD34DCC'],
         text: '#92400E',
         accent: '#F59E0B',
-        darkBg: ['rgba(120,53,15,0.4)', 'rgba(146,64,14,0.4)'],
-        darkFlap: ['rgba(146,64,14,0.6)', 'rgba(120,53,15,0.6)']
+        darkBg: ['rgba(245,158,11,0.3)', 'rgba(245,158,11,0.2)'],
+        darkFlap: ['rgba(245,158,11,0.5)', 'rgba(245,158,11,0.4)']
     },
     learning: {
         bg: ['#FBCFE8', '#F9A8D4'],
         flap: ['#FBCFE8CC', '#F9A8D4CC'],
         text: '#9D174D',
         accent: '#EC4899',
-        darkBg: ['rgba(131,24,67,0.4)', 'rgba(157,23,77,0.4)'],
-        darkFlap: ['rgba(157,23,77,0.6)', 'rgba(131,24,67,0.6)']
+        darkBg: ['rgba(236,72,153,0.3)', 'rgba(236,72,153,0.2)'],
+        darkFlap: ['rgba(236,72,153,0.5)', 'rgba(236,72,153,0.4)']
     },
 };
 

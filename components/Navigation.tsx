@@ -53,7 +53,9 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, setView, isDarkMod
                             >
                                 {isActive ? (
                                     <LinearGradient
-                                        colors={['#3B82F6', '#6366F1', '#8B5CF6']}
+                                        colors={isDarkMode ?
+                                            ['rgba(99, 102, 241, 0.5)', 'rgba(139, 92, 246, 0.4)'] :
+                                            ['rgba(99, 102, 241, 0.8)', 'rgba(139, 92, 246, 0.7)']}
                                         start={{ x: 0, y: 0 }}
                                         end={{ x: 1, y: 0 }}
                                         style={styles.activeGradient}
@@ -90,55 +92,61 @@ const Navigation: React.FC<NavigationProps> = ({ currentView, setView, isDarkMod
 const styles = StyleSheet.create({
     container: {
         position: 'absolute',
-        bottom: 30,
+        bottom: 20,
         left: 20,
         right: 20,
         zIndex: 100,
     },
     navBlur: {
-        borderRadius: 40,
+        borderRadius: 36,
         overflow: 'hidden',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.2)',
+        borderColor: 'rgba(255,255,255,0.15)',
     },
     navInner: {
         flexDirection: 'row',
-        padding: 6,
+        padding: 5,
         alignItems: 'center',
         justifyContent: 'space-between',
         backgroundColor: 'rgba(255,255,255,0.7)',
     },
     navInnerDark: {
-        backgroundColor: 'rgba(26,26,26,0.9)',
-        borderColor: 'rgba(255,255,255,0.1)',
+        backgroundColor: 'rgba(10,10,10,0.85)',
+        borderColor: 'rgba(255,255,255,0.08)',
     },
     tabButton: {
-        height: 52,
+        height: 48,
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
     },
     tabButtonActive: {
-        flex: 2.5,
+        flex: 2.8,
     },
     activeGradient: {
         flex: 1,
         width: '100%',
-        borderRadius: 30,
+        borderRadius: 24,
         justifyContent: 'center',
         alignItems: 'center',
+        borderWidth: 1.5,
+        borderColor: 'rgba(255,255,255,0.3)',
+        shadowColor: '#6366F1',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.2,
+        shadowRadius: 8,
     },
     tabContent: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
-        paddingHorizontal: 16,
+        gap: 6,
+        paddingHorizontal: 12,
     },
     tabLabel: {
         color: '#FFFFFF',
-        fontSize: 14,
+        fontSize: 13,
         fontWeight: '900',
-        letterSpacing: -0.5,
+        letterSpacing: -0.2,
     },
     inactiveTab: {
         flex: 1,

@@ -54,27 +54,27 @@ const HomeView: React.FC<HomeViewProps> = ({
             value: summary.total,
             colors: ['#E0F2FE', '#BAE6FD'],
             textColor: '#1D4ED8',
-            darkColors: ['rgba(59,130,246,0.12)', 'rgba(59,130,246,0.06)'],
-            darkText: '#93C5FD',
-            darkBorder: 'rgba(59,130,246,0.2)'
+            darkColors: ['rgba(99,102,241,0.18)', 'rgba(99,102,241,0.08)'],
+            darkText: '#A5B4FC',
+            darkBorder: 'rgba(99,102,241,0.25)'
         },
         {
             label: 'Done',
             value: summary.done,
             colors: ['#E6FFFA', '#B3FDE4'],
             textColor: '#047857',
-            darkColors: ['rgba(16,185,129,0.12)', 'rgba(16,185,129,0.06)'],
+            darkColors: ['rgba(16,185,129,0.18)', 'rgba(16,185,129,0.08)'],
             darkText: '#6EE7B7',
-            darkBorder: 'rgba(16,185,129,0.2)'
+            darkBorder: 'rgba(16,185,129,0.25)'
         },
         {
             label: 'Pending',
             value: summary.pending,
             colors: ['#FFF8D6', '#FDF2B3'],
             textColor: '#B45309',
-            darkColors: ['rgba(245,158,11,0.12)', 'rgba(245,158,11,0.06)'],
+            darkColors: ['rgba(245,158,11,0.18)', 'rgba(245,158,11,0.08)'],
             darkText: '#FCD34D',
-            darkBorder: 'rgba(245,158,11,0.2)'
+            darkBorder: 'rgba(245,158,11,0.25)'
         }
     ];
 
@@ -195,27 +195,21 @@ const HomeView: React.FC<HomeViewProps> = ({
                         >
                             <LinearGradient
                                 colors={isDarkMode ? [
-                                    gradient.colors[0].replace('#', 'rgba(') === gradient.colors[0] ? 'rgba(255,255,255,0.08)' :
-                                        (idx === 0 ? 'rgba(255,248,214,0.1)' :
-                                            idx === 1 ? 'rgba(245,230,255,0.1)' :
-                                                idx === 2 ? 'rgba(230,255,250,0.1)' :
-                                                    idx === 3 ? 'rgba(224,242,254,0.1)' :
-                                                        'rgba(255,241,242,0.1)'),
-                                    idx === 0 ? 'rgba(253,242,179,0.05)' :
-                                        idx === 1 ? 'rgba(235,221,255,0.05)' :
-                                            idx === 2 ? 'rgba(179,253,228,0.05)' :
-                                                idx === 3 ? 'rgba(186,230,253,0.05)' :
-                                                    'rgba(255,228,230,0.05)'
+                                    idx === 0 ? 'rgba(253,242,179,0.1)' :
+                                        idx === 1 ? 'rgba(220,199,255,0.1)' :
+                                            idx === 2 ? 'rgba(142,247,214,0.1)' :
+                                                idx === 3 ? 'rgba(147,197,253,0.1)' :
+                                                    'rgba(253,164,175,0.1)',
+                                    'rgba(255,255,255,0.03)'
                                 ] : [gradient.colors[0], gradient.colors[1]]}
                                 style={[
                                     styles.taskCard,
-                                    {
-                                        borderColor: isDarkMode ?
-                                            (idx === 0 ? 'rgba(251,232,159,0.2)' :
-                                                idx === 1 ? 'rgba(220,199,255,0.2)' :
-                                                    idx === 2 ? 'rgba(142,247,214,0.2)' :
-                                                        idx === 3 ? 'rgba(147,197,253,0.2)' :
-                                                            'rgba(253,164,175,0.2)') : gradient.border
+                                    isDarkMode && {
+                                        borderColor: idx === 0 ? 'rgba(251,232,159,0.15)' :
+                                            idx === 1 ? 'rgba(220,199,255,0.15)' :
+                                                idx === 2 ? 'rgba(142,247,214,0.15)' :
+                                                    idx === 3 ? 'rgba(147,197,253,0.15)' :
+                                                        'rgba(253,164,175,0.15)'
                                     }
                                 ]}
                             >
@@ -409,7 +403,9 @@ const styles = StyleSheet.create({
         paddingVertical: 14,
     },
     searchBarDark: {
-        backgroundColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: '#111111',
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.05)',
     },
     searchInput: {
         flex: 1,

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import * as SystemUI from 'expo-system-ui';
+import React, { useEffect, useState } from 'react';
 import {
     Dimensions,
     StatusBar,
@@ -27,6 +28,10 @@ const App: React.FC = () => {
     const [selectedTask, setSelectedTask] = useState<Task | null>(null);
     const [userAvatar, setUserAvatar] = useState('https://api.dicebear.com/7.x/avataaars/png?seed=Felix');
     const [isDarkMode, setIsDarkMode] = useState(false);
+
+    useEffect(() => {
+        SystemUI.setBackgroundColorAsync(isDarkMode ? '#000000' : '#FFFFFF').catch(() => { });
+    }, [isDarkMode]);
 
     const handleOpenAddModal = (date?: string) => {
         setPreselectedDate(date || 'Today');
@@ -125,7 +130,7 @@ const App: React.FC = () => {
     };
 
     return (
-        <SafeAreaProvider>
+        <SafeAreaProvider style={{ flex: 1, backgroundColor: isDarkMode ? '#000000' : '#FFFFFF' }}>
             <View style={[styles.root, isDarkMode && styles.rootDark]}>
                 <SafeAreaView
                     style={styles.container}
@@ -176,29 +181,13 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFFF',
     },
     rootDark: {
-        backgroundColor: '#0a0a0a',
+        backgroundColor: '#000000',
     },
     container: {
         flex: 1,
     },
     mainContent: {
         flex: 1,
-    },
-    glow1: {
-        position: 'absolute',
-        top: -120,
-        right: -120,
-        width: 400,
-        height: 400,
-        borderRadius: 200,
-    },
-    glow2: {
-        position: 'absolute',
-        bottom: -20,
-        left: -180,
-        width: 500,
-        height: 500,
-        borderRadius: 250,
     }
 });
 
